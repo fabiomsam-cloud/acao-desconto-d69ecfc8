@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite SEDUC-AM · Cargos dos alunos</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--pet:#00303D;--azul:#0088AB;--lar:#FF9800;--c1:#F7F7F7;--c2:#EEEEEE;--linha:#D9DEE0;--mut:#5B6B70;--ok:#1B7F4B;--err:#C62828}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--pet);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+.topo{background:var(--pet);color:#fff;border-top:4px solid var(--azul)}
+.topo .in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topo b{font-size:16px}.topo small{opacity:.8}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+.tile span{display:block;color:var(--mut);font-size:13px}
+.tile b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile.dest{background:#FFF6E5;border-color:#FFD899}
+.abas{display:flex;gap:6px;border-bottom:2px solid var(--c2);margin-bottom:14px;flex-wrap:wrap}
+.abas button{border:0;background:none;font:inherit;font-weight:700;color:var(--mut);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.abas button.on{color:var(--pet);border-bottom-color:var(--azul)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.barra input,.barra select,td select,td input{font:inherit;border:1px solid #B8C2C6;border-radius:8px;padding:7px 10px;background:#fff;color:var(--pet)}
+.barra input{flex:1 1 220px}
+.barra select{max-width:100%;flex:0 1 240px;min-width:0}
+.bt{font:inherit;font-weight:700;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:8px;padding:7px 12px;cursor:pointer}
+.bt:hover{background:var(--c1)}
+.nota{color:var(--mut);font-size:13px;margin:0 0 12px}
+.rol{overflow-x:auto;border:1px solid var(--linha);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--c2);vertical-align:top}
+th{background:var(--c1);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+td small{color:var(--mut);display:block}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:#E1F3E9;color:var(--ok)}.p-no{background:#FDECEC;color:var(--err)}.p-du{background:#FFF3CD;color:#6B5200}.p-az{background:#E6F4F8;color:#005F78}
+.barrinha{height:6px;background:var(--c2);border-radius:3px;margin-top:4px;min-width:80px}.barrinha i{display:block;height:6px;background:var(--azul);border-radius:3px}
+a{color:var(--azul)}
+.vazio{padding:30px;text-align:center;color:var(--mut)}
+.hide{display:none}
+#erro{background:#FDECEC;color:var(--err);border-radius:10px;padding:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in"><b>Elite SEDUC-AM · Cargos dos alunos</b><small id="hora">carregando…</small></div></div>
+<div class="wrap">
+  <div id="erro" class="hide"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="abas">
+    <button data-aba="ebooks" class="on">Ebooks a produzir</button>
+    <button data-aba="respostas">Respostas</button>
+    <button data-aba="faltam">Faltam responder</button>
+    <button data-aba="municipios">Por município</button>
+  </div>
+
+  <section id="aba-ebooks">
+    <p class="nota">Cada linha é um caderno do Edital Verticalizado com pelo menos um aluno. Conta a 1ª e a 2ª inscrição. No Ensino Mediado por Tecnologia, o aluno conta no componente da graduação, que é o conteúdo da prova dele.</p>
+    <div class="barra"><label><input type="checkbox" id="todos71"> Mostrar os 71 cadernos</label><button class="bt" id="csv-ebooks">Baixar CSV</button></div>
+    <div class="rol"><table><thead><tr><th>Caderno</th><th>Conteúdo específico</th><th>Alunos</th><th>De onde vêm</th><th>Vagas no edital</th><th>Ebook</th></tr></thead><tbody id="tb-ebooks"></tbody></table></div>
+  </section>
+
+  <section id="aba-respostas" class="hide">
+    <div class="barra">
+      <input type="search" id="busca" placeholder="Buscar por nome, WhatsApp, e-mail ou município">
+      <select id="f-cad"><option value="">Todos os cadernos</option></select>
+      <select id="f-sit"><option value="">Toda situação</option><option value="inscrito_pago">Inscrito e pago</option><option value="inscrito_sem_pagar">Inscrito, falta pagar</option><option value="vai_se_inscrever">Vai se inscrever</option><option value="em_duvida">Em dúvida</option></select>
+      <select id="f-alu"><option value="">Alunos e não achados</option><option value="1">Só alunos</option><option value="0">Só não achados na Hubla</option></select>
+      <button class="bt" id="csv-respostas">Baixar CSV</button>
+    </div>
+    <div class="rol"><table><thead><tr><th>Quando</th><th>Aluno</th><th>Cargo que vai disputar</th><th>Segunda inscrição</th><th>Situação</th><th>Matrícula</th></tr></thead><tbody id="tb-respostas"></tbody></table></div>
+  </section>
+
+  <section id="aba-faltam" class="hide">
+    <p class="nota">Base: quem tem compra paga do Elite SEDUC-AM na Hubla, uma pessoa por e-mail. Pode incluir quem já perdeu o acesso. A resposta casa por telefone ou e-mail.</p>
+    <div class="barra"><input type="search" id="busca-f" placeholder="Buscar por nome, WhatsApp ou e-mail"><button class="bt" id="csv-faltam">Baixar CSV</button></div>
+    <div class="rol"><table><thead><tr><th>Aluno</th><th>WhatsApp</th><th>E-mail</th><th>Produto</th><th>Última compra</th></tr></thead><tbody id="tb-faltam"></tbody></table></div>
+  </section>
+
+  <section id="aba-municipios" class="hide">
+    <p class="nota">Município da vaga na 1ª inscrição.</p>
+    <div class="rol"><table style="min-width:420px"><thead><tr><th>Município</th><th>Alunos</th><th></th></tr></thead><tbody id="tb-mun"></tbody></table></div>
+  </section>
+</div>
+<script>
+(function(){
+  var API = "https://dqpxugdhlgafvddavzzp.supabase.co/functions/v1/seducam-cargos";
+  var CHAVE = (location.hash.match(/k=([^&]+)/) || [])[1] || "";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var SIT = {inscrito_pago:["Inscrito e pago","p-ok"], inscrito_sem_pagar:["Inscrito, falta pagar","p-az"], vai_se_inscrever:["Vai se inscrever","p-az"], em_duvida:["Em dúvida","p-du"]};
+  var EB = {a_fazer:"A fazer", em_producao:"Em produção", pronto:"Pronto", na_think:"Na Think"};
+  var S = {itens:[], cadernos:[], base:[]}, CAD = {};
+  var DEMO = /(^|[#&])demo/.test(location.hash), demoJ = null;
+  // #demo: painel com dados inventados, para conferir o desenho antes de o formulário ir ao ar. Nada é lido nem gravado.
+  function demo(){
+    if (demoJ) return demoJ;
+    var D = window.SEDUC, n = 0, seed = 7, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var peso = D.linhas.map(function(r){ return r[7]; }), tot = peso.reduce(function(a, b){ return a + b; }, 0);
+    function linha(turno){ for (;;) { var x = rnd() * tot, i = 0; while ((x -= peso[i]) > 0) i++; var r = D.linhas[i]; if (!turno || D.turno[D.cargo[r[1]]] === turno) return r; } }
+    function op(r, p, o){ var emt = D.mod[r[3]] === "Ensino Mediado por Tecnologia", g = emt ? D.grad[r[0]][Math.floor(rnd() * D.grad[r[0]].length)] : null;
+      o[p + "_edital"] = r[0]; o[p + "_cargo"] = D.cargo[r[1]]; o[p + "_jornada"] = r[2] || null; o[p + "_modalidade"] = D.mod[r[3]] || null; o[p + "_componente"] = D.comp[r[4]] || null;
+      o[p + "_graduacao"] = g ? g[1] : null; o[p + "_municipio"] = D.mun[r[5]]; o[p + "_comunidade"] = D.com[r[6]] || null; o[p + "_vagas"] = r[7]; o[p + "_caderno"] = r[8]; o[p + "_conteudo"] = g ? g[0] : r[8]; }
+    var sit = ["inscrito_pago", "inscrito_sem_pagar", "vai_se_inscrever", "vai_se_inscrever", "em_duvida"], itens = [], base = [];
+    for (var i = 1; i <= 412; i++) {
+      var f = "5592990" + ("00000" + i).slice(-6), resp = i <= 138, b = {nome: "Aluno Exemplo " + i, email: "aluno" + i + "@exemplo.com", phone_norm: "92" + f.slice(-8), whatsapp: f, produto: "ELITE SEDUC AM - 12 MESES", compra: "2026-1" + (i % 3) + "-1" + (i % 9) + "T12:00:00Z", respondeu: resp};
+      base.push(b);
+      if (resp) { var r = linha(), o = {id: i, created_at: "2026-12-30T1" + (i % 10) + ":2" + (i % 6) + ":00Z", nome: b.nome, whatsapp: f, phone_norm: b.phone_norm, email: b.email, situacao: sit[i % 5], aluno: i % 23 !== 0, aluno_produto: b.produto, envios: i % 17 === 0 ? 2 : 1};
+        o.updated_at = o.created_at; op(r, "o1", o); if (i % 9 === 0) op(linha(D.turno[o.o1_cargo] === "M" ? "T" : "M"), "o2", o); itens.push(o); }
+    }
+    demoJ = {ok: true, agora: new Date().toISOString(), itens: itens, base: base, cadernos: Object.keys(D.cad).map(function(k){ var c = D.cad[k]; return {numero: Number(k), nome: c.n, cargo: c.c, grupo: c.g, edital: c.e, vagas: c.v, ebook_status: "a_fazer"}; })};
+    return demoJ;
+  }
+  function api(body){ if (DEMO) { if (body.action === "caderno") demo().cadernos.forEach(function(c){ if (c.numero === body.numero) c.ebook_status = body.ebook_status; }); return Promise.resolve(demo()); } body.chave = CHAVE; return fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; }); }); }
+  function quando(iso){ var d = new Date(iso); return d.toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"}) + " " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}); }
+  function fone(w){ var d = String(w || "").replace(/^55/, ""); return d ? "(" + d.slice(0,2) + ") " + d.slice(2, d.length-4) + "-" + d.slice(-4) : ""; }
+  function zap(w){ return w ? '<a href="https://wa.me/' + esc(w) + '" target="_blank" rel="noopener">' + fone(w) + '</a>' : ""; }
+  function opcao(r, p){
+    if (!r[p + "_cargo"]) return "";
+    var a = [r[p + "_cargo"] + (r[p + "_jornada"] ? " " + r[p + "_jornada"] + "h" : "")];
+    if (r[p + "_modalidade"]) a.push(r[p + "_modalidade"]);
+    if (r[p + "_componente"] && r[p + "_componente"] !== r[p + "_modalidade"]) a.push(r[p + "_componente"]);
+    if (r[p + "_graduacao"]) a.push("graduação: " + r[p + "_graduacao"]);
+    return a.join(" · ");
+  }
+  function local(r, p){ return r[p + "_municipio"] ? r[p + "_municipio"] + (r[p + "_comunidade"] ? " (" + r[p + "_comunidade"] + ")" : "") : ""; }
+  function nomeCad(n){ var c = CAD[n]; if (!c) return "Caderno " + n; return c.cargo === c.nome ? c.nome + (c.edital === 2 ? " · Indígena" : "") : c.cargo + " · " + c.grupo + " · " + c.nome; }
+
+  function demanda(){
+    var m = {};
+    S.itens.forEach(function(r){ ["o1", "o2"].forEach(function(p){
+      var c = r[p + "_conteudo"]; if (!c) return;
+      m[c] = m[c] || {t:0, o1:0, o2:0, emt:0};
+      m[c].t++; m[c][p]++; if (r[p + "_caderno"] !== c) m[c].emt++;
+    }); });
+    return m;
+  }
+  function desenha(){
+    var it = S.itens, alunos = it.filter(function(r){ return r.aluno; }).length, faltam = S.base.filter(function(b){ return !b.respondeu; });
+    var pct = S.base.length ? Math.round(100 * (S.base.length - faltam.length) / S.base.length) : 0;
+    var d = demanda(), nEb = Object.keys(d).length;
+    $("tiles").innerHTML = [
+      ["Alunos na base", S.base.length, ""], ["Responderam", it.length, ""], ["Da base, já responderam", pct + "%", "dest"], ["Faltam responder", faltam.length, ""],
+      ["Ebooks a produzir", nEb, "dest"], ["Em dúvida", it.filter(function(r){ return r.situacao === "em_duvida"; }).length, ""],
+      ["Com 2ª inscrição", it.filter(function(r){ return r.o2_cargo; }).length, ""], ["Não achados na Hubla", it.length - alunos, ""]
+    ].map(function(t){ return '<div class="tile ' + t[2] + '"><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join("");
+
+    // ebooks
+    var linhas = S.cadernos.filter(function(c){ return $("todos71").checked || d[c.numero]; })
+      .sort(function(a, b){ return ((d[b.numero] || {}).t || 0) - ((d[a.numero] || {}).t || 0) || a.numero - b.numero; });
+    $("tb-ebooks").innerHTML = linhas.length ? linhas.map(function(c){
+      var x = d[c.numero] || {t:0, o1:0, o2:0, emt:0}, de = [];
+      if (x.o1) de.push(x.o1 + " na 1ª inscrição"); if (x.o2) de.push(x.o2 + " na 2ª"); if (x.emt) de.push(x.emt + " do Mediado por Tecnologia");
+      return '<tr><td class="n">' + c.numero + '</td><td>' + esc(nomeCad(c.numero)) + '</td><td class="n">' + x.t + '</td><td><small>' + (de.join(", ") || "sem aluno ainda") + '</small></td><td class="n">' + c.vagas.toLocaleString("pt-BR") + '</td><td><select data-cad="' + c.numero + '">' +
+        Object.keys(EB).map(function(k){ return '<option value="' + k + '"' + (c.ebook_status === k ? " selected" : "") + '>' + EB[k] + '</option>'; }).join("") + '</select></td></tr>';
+    }).join("") : '<tr><td colspan="6" class="vazio">Nenhuma resposta ainda. Os cadernos aparecem aqui conforme os alunos respondem.</td></tr>';
+
+    // respostas
+    var q = $("busca").value.trim().toLowerCase(), fc = $("f-cad").value, fs = $("f-sit").value, fa = $("f-alu").value;
+    var rs = it.filter(function(r){
+      if (fc && String(r.o1_conteudo) !== fc && String(r.o2_conteudo) !== fc) return false;
+      if (fs && r.situacao !== fs) return false;
+      if (fa && String(r.aluno ? 1 : 0) !== fa) return false;
+      return !q || [r.nome, r.whatsapp, r.email, r.o1_municipio, r.o1_cargo, r.o1_componente].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    S.vis = rs;
+    $("tb-respostas").innerHTML = rs.length ? rs.map(function(r){
+      var s = SIT[r.situacao] || [r.situacao, "p-az"];
+      return '<tr><td>' + quando(r.updated_at) + (r.envios > 1 ? '<small>' + r.envios + 'º envio</small>' : '') + '</td><td><b>' + esc(r.nome) + '</b><small>' + zap(r.whatsapp) + '</small><small>' + esc(r.email) + '</small></td><td>' + esc(opcao(r, "o1")) + '<small>' + esc(local(r, "o1")) + ' · caderno ' + r.o1_caderno + '</small></td><td>' + (r.o2_cargo ? esc(opcao(r, "o2")) + '<small>' + esc(local(r, "o2")) + ' · caderno ' + r.o2_caderno + '</small>' : '<small>não</small>') + '</td><td><span class="pill ' + s[1] + '">' + s[0] + '</span></td><td>' + (r.aluno ? '<span class="pill p-ok">Aluno</span><small>' + esc(r.aluno_produto) + '</small>' : '<span class="pill p-no">Não achado</span>') + '</td></tr>';
+    }).join("") : '<tr><td colspan="6" class="vazio">Nenhuma resposta nesse filtro.</td></tr>';
+
+    // faltam
+    var qf = $("busca-f").value.trim().toLowerCase();
+    var fl = faltam.filter(function(b){ return !qf || [b.nome, b.whatsapp, b.email].join(" ").toLowerCase().indexOf(qf) >= 0; });
+    S.faltam = fl;
+    $("tb-faltam").innerHTML = fl.length ? fl.map(function(b){
+      return '<tr><td><b>' + esc(b.nome) + '</b></td><td>' + zap(b.whatsapp) + '</td><td>' + esc(b.email) + '</td><td>' + esc(b.produto) + '</td><td>' + (b.compra ? new Date(b.compra).toLocaleDateString("pt-BR") : "") + '</td></tr>';
+    }).join("") : '<tr><td colspan="5" class="vazio">' + (S.base.length ? "Todo mundo da base respondeu." : "Base de alunos não carregada.") + '</td></tr>';
+
+    // municípios
+    var mm = {}; it.forEach(function(r){ mm[r.o1_municipio] = (mm[r.o1_municipio] || 0) + 1; });
+    var ms = Object.keys(mm).sort(function(a, b){ return mm[b] - mm[a] || a.localeCompare(b, "pt-BR"); }), mx = ms.length ? mm[ms[0]] : 1;
+    $("tb-mun").innerHTML = ms.length ? ms.map(function(m){ return '<tr><td>' + esc(m) + '</td><td class="n">' + mm[m] + '</td><td style="width:50%"><div class="barrinha"><i style="width:' + Math.round(100 * mm[m] / mx) + '%"></i></div></td></tr>'; }).join("") : '<tr><td colspan="3" class="vazio">Nenhuma resposta ainda.</td></tr>';
+  }
+  function carrega(){
+    return api({action:"listar"}).then(function(j){
+      S.itens = j.itens; S.cadernos = j.cadernos; S.base = j.base || [];
+      CAD = {}; j.cadernos.forEach(function(c){ CAD[c.numero] = c; });
+      var sel = $("f-cad"), atual = sel.value, d = demanda();
+      sel.innerHTML = '<option value="">Todos os cadernos</option>' + j.cadernos.filter(function(c){ return d[c.numero]; }).map(function(c){ return '<option value="' + c.numero + '">' + c.numero + ' · ' + esc(nomeCad(c.numero)) + '</option>'; }).join("");
+      sel.value = atual;
+      $("hora").textContent = "Atualizado às " + new Date(j.agora).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) + (j.baseErro ? " · base de alunos com erro" : "");
+      $("erro").classList.add("hide"); desenha();
+    }).catch(function(e){ $("erro").classList.remove("hide"); $("erro").textContent = e.message === "chave" ? "Link do painel sem a chave ou com a chave errada." : "Não foi possível carregar: " + e.message; });
+  }
+  function csv(nome, cab, linhas){
+    var t = [cab].concat(linhas).map(function(l){ return l.map(function(c){ return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], {type:"text/csv;charset=utf-8"})); a.download = nome; a.click();
+  }
+  document.querySelectorAll(".abas button").forEach(function(b){ b.addEventListener("click", function(){
+    document.querySelectorAll(".abas button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    ["ebooks", "respostas", "faltam", "municipios"].forEach(function(a){ $("aba-" + a).classList.toggle("hide", a !== b.getAttribute("data-aba")); });
+  }); });
+  ["busca", "busca-f"].forEach(function(i){ $(i).addEventListener("input", desenha); });
+  ["f-cad", "f-sit", "f-alu", "todos71"].forEach(function(i){ $(i).addEventListener("change", desenha); });
+  $("tb-ebooks").addEventListener("change", function(e){
+    var n = e.target.getAttribute("data-cad"); if (!n) return;
+    api({action:"caderno", numero: Number(n), ebook_status: e.target.value}).then(function(){ CAD[n].ebook_status = e.target.value; }).catch(function(x){ alert("Não gravou: " + x.message); carrega(); });
+  });
+  $("csv-ebooks").addEventListener("click", function(){ var d = demanda(); csv("seducam-ebooks.csv", ["caderno", "conteudo", "alunos", "1a_inscricao", "2a_inscricao", "mediado", "vagas_edital", "ebook"], S.cadernos.filter(function(c){ return d[c.numero]; }).map(function(c){ var x = d[c.numero]; return [c.numero, nomeCad(c.numero), x.t, x.o1, x.o2, x.emt, c.vagas, EB[c.ebook_status]]; })); });
+  $("csv-respostas").addEventListener("click", function(){ csv("seducam-respostas.csv", ["atualizado", "nome", "whatsapp", "email", "situacao", "aluno", "produto", "cargo_1", "local_1", "caderno_1", "conteudo_1", "cargo_2", "local_2", "caderno_2", "conteudo_2"], (S.vis || []).map(function(r){ return [r.updated_at, r.nome, r.whatsapp, r.email, (SIT[r.situacao] || [r.situacao])[0], r.aluno ? "sim" : "não achado", r.aluno_produto, opcao(r, "o1"), local(r, "o1"), r.o1_caderno, r.o1_conteudo, opcao(r, "o2"), local(r, "o2"), r.o2_caderno, r.o2_conteudo]; })); });
+  $("csv-faltam").addEventListener("click", function(){ csv("seducam-faltam-responder.csv", ["nome", "whatsapp", "email", "produto", "ultima_compra"], (S.faltam || []).map(function(b){ return [b.nome, b.whatsapp, b.email, b.produto, b.compra]; })); });
+  if (DEMO) {
+    var av = document.createElement("div"); av.style.cssText = "background:#FFF3CD;border:1px solid #E6C766;color:#5C4A00;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:13px";
+    av.textContent = "Exemplo com dados inventados, só para conferir o desenho do painel. Nenhum aluno real aparece aqui."; $("tiles").parentNode.insertBefore(av, $("tiles"));
+    var sc = document.createElement("script"); sc.src = "dados.js"; sc.onload = carrega; document.head.appendChild(sc);
+  } else { carrega(); setInterval(carrega, 60000); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite SEDUC-AM · Qual cargo você vai disputar?</title>
+<meta name="description" content="Formulário dos alunos do Elite SEDUC-AM: informe o cargo que você vai disputar para receber a parte específica.">
+<meta property="og:title" content="Elite SEDUC-AM · Qual cargo você vai disputar?">
+<meta property="og:description" content="Aluno do Elite SEDUC-AM: responda em 1 minuto e receba a parte específica do seu cargo.">
+<meta name="robots" content="noindex">
+<style>
+:root{--pet:#00303D;--azul:#0088AB;--lar:#FF9800;--bg:#fff;--c1:#F7F7F7;--c2:#EEEEEE;--linha:#D9DEE0;--tx:#00303D;--mut:#5B6B70;--err:#C62828;--ok:#1B7F4B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+.topo{background:var(--pet);color:#fff;border-top:4px solid var(--azul)}
+.topo .in{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.topo b{font-size:15px;letter-spacing:.01em}
+.topo span{background:var(--lar);color:var(--pet);font-weight:700;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 72px}
+h1{font-size:30px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 14px}
+.aviso{background:#E6F4F8;border-left:4px solid var(--azul);border-radius:8px;padding:12px 14px;margin:0 0 22px;font-size:15px}
+.aviso b{color:var(--pet)}
+fieldset{border:1px solid var(--linha);background:#fff;border-radius:14px;margin:0 0 16px;padding:16px 16px 4px}
+legend{font-weight:800;font-size:17px;padding:0 8px;color:var(--pet)}
+legend i{font-style:normal;display:inline-block;background:var(--pet);color:#fff;border-radius:999px;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.q{margin:0 0 16px}
+.q>label,.q>.lbl{display:block;font-weight:600;margin-bottom:6px}
+.q small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-bottom:8px}
+input[type=text],input[type=tel],input[type=email],select{width:100%;background:#fff;border:1px solid #B8C2C6;color:var(--tx);border-radius:10px;padding:12px;font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300303D' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input:focus,select:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,136,171,.18)}
+.ops{display:grid;gap:8px}
+.op{position:relative;display:block}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op span{display:block;background:#fff;border:1px solid #B8C2C6;border-radius:10px;padding:11px 12px;cursor:pointer;font-size:15px}
+.op span em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.op input:checked+span{border-color:var(--azul);background:#E6F4F8;font-weight:600;box-shadow:inset 0 0 0 1px var(--azul)}
+.op input:focus-visible+span{outline:2px solid var(--azul);outline-offset:2px}
+.fixo{background:var(--c1);border:1px solid var(--c2);border-radius:10px;padding:10px 12px;font-size:15px}
+.lista{background:#FFF6E5;border:1px solid #FFD899;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.lista b{display:block}
+.lista u{text-decoration:none;display:inline-block;background:var(--pet);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-top:6px}
+.hide{display:none}
+.erro{color:var(--err);font-size:13px;margin-top:6px;display:none}
+.q.invalida .erro{display:block}
+.q.invalida input,.q.invalida select,.q.invalida .op span{border-color:var(--err)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin:4px 0 16px}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--azul);flex:none}
+button.enviar{width:100%;border:0;border-radius:12px;background:var(--lar);color:var(--pet);font:inherit;font-weight:800;font-size:19px;padding:16px;cursor:pointer}
+button.enviar:hover{filter:brightness(1.05)}
+button.enviar:disabled{opacity:.6;cursor:wait}
+.msg-erro{color:var(--err);text-align:center;margin-top:12px;display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{display:none;padding:28px 0}
+.ok h2{font-size:26px;margin:0 0 8px;color:var(--ok)}
+.ok .cx{border:1px solid var(--linha);border-radius:14px;padding:16px;margin:16px 0}
+.ok .cx h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ok .cx p{margin:0 0 4px}
+.rasc{background:#FFF3CD;border:1px solid #E6C766;color:#5C4A00;border-radius:8px;padding:8px 12px;margin:14px 0 0;font-size:13px}
+.rod{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
+@media (max-width:420px){h1{font-size:26px}.topo b{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in"><b>Sou Concurseiro e Vou Passar</b><span>Elite SEDUC-AM</span></div></div>
+<div class="wrap">
+
+<div id="tela-form">
+  <h1>Qual cargo você vai disputar na SEDUC-AM?</h1>
+  <p class="lead">Formulário dos alunos do Elite SEDUC-AM. Leva 1 minuto.</p>
+  <div class="aviso"><b>Por que responder:</b> o edital tem 71 opções de prova. Vamos produzir a parte específica só dos cargos informados aqui e colocar dentro da sua mentoria.</div>
+  <div id="rasc" class="rasc hide">Rascunho para conferência: o envio é simulado e nada é gravado.</div>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend><i>1</i>Seus dados</legend>
+      <div class="q" data-q="nome"><label for="nome">Nome completo</label>
+        <input type="text" id="nome" autocomplete="name" maxlength="100">
+        <div class="erro">Escreva seu nome completo.</div></div>
+      <div class="q" data-q="whatsapp"><label for="whatsapp">WhatsApp com DDD</label>
+        <input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(92) 90000-0000" maxlength="20">
+        <div class="erro">Informe um WhatsApp válido, com DDD.</div></div>
+      <div class="q" data-q="email"><label for="email">E-mail usado na compra da mentoria</label>
+        <small>É por ele que achamos a sua matrícula.</small>
+        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120">
+        <div class="erro">Informe um e-mail válido.</div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i>2</i>Sua inscrição no concurso</legend>
+      <div class="q" data-q="situacao"><div class="lbl">Como está a sua inscrição?</div>
+        <div class="ops">
+          <label class="op"><input type="radio" name="situacao" value="inscrito_pago"><span>Já me inscrevi e paguei a taxa</span></label>
+          <label class="op"><input type="radio" name="situacao" value="inscrito_sem_pagar"><span>Já me inscrevi, falta pagar a taxa</span></label>
+          <label class="op"><input type="radio" name="situacao" value="vai_se_inscrever"><span>Já escolhi o cargo, vou me inscrever</span></label>
+          <label class="op"><input type="radio" name="situacao" value="em_duvida"><span>Ainda estou em dúvida sobre o cargo<em>Marque abaixo a opção mais provável. Você pode trocar depois.</em></span></label>
+        </div>
+        <div class="erro">Escolha uma opção.</div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i>3</i>O cargo que você vai disputar</legend>
+      <div id="c1"></div>
+    </fieldset>
+
+    <fieldset id="fs2" class="hide">
+      <legend><i>4</i>Segunda inscrição</legend>
+      <div class="q" data-q="segunda"><div class="lbl">Vai fazer uma segunda inscrição, no outro turno de prova?</div>
+        <small id="txt2"></small>
+        <div class="ops">
+          <label class="op"><input type="radio" name="segunda" value="nao" checked><span>Não, só uma inscrição</span></label>
+          <label class="op"><input type="radio" name="segunda" value="sim"><span>Sim, vou disputar dois cargos</span></label>
+        </div></div>
+      <div id="c2" class="hide"></div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Site <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+    <label class="consent"><input type="checkbox" id="aceite"><span>Autorizo o Sou Concurseiro e Vou Passar a usar estes dados para organizar o meu material e falar comigo sobre a mentoria.</span></label>
+    <div class="q" data-q="aceite" style="margin-top:-8px"><div class="erro">Marque a autorização para enviar.</div></div>
+    <button type="submit" class="enviar" id="btn">Enviar minha resposta</button>
+    <div class="msg-erro" id="msg-erro">Não foi possível enviar agora. Confira a internet e tente de novo.</div>
+  </form>
+  <p class="rod">Mudou de cargo? Preencha de novo com o mesmo WhatsApp. Vale a última resposta, até 25/01/2027.</p>
+</div>
+
+<div class="ok" id="tela-ok">
+  <h2>Resposta registrada.</h2>
+  <p id="ok-nome"></p>
+  <div class="cx"><h3>Sua opção</h3><div id="ok-o1"></div></div>
+  <div class="cx hide" id="ok-cx2"><h3>Segunda inscrição</h3><div id="ok-o2"></div></div>
+  <div class="aviso"><b>E agora?</b> A parte específica do seu cargo entra na sua mentoria conforme fica pronta. Avisamos você pelo WhatsApp.</div>
+  <p class="lead">Mudou de cargo? Preencha de novo com o mesmo WhatsApp até 25/01/2027. Vale a última resposta.</p>
+  <div id="rasc-ok" class="rasc hide">Rascunho para conferência: nada foi gravado.</div>
+</div>
+
+</div>
+<script src="dados.js"></script>
+<script>
+(function(){
+  var API = "https://dqpxugdhlgafvddavzzp.supabase.co/functions/v1/seducam-cargos";
+  var qs = new URLSearchParams(location.search);
+  var RASCUNHO = qs.get("rascunho") === "1";
+  var D = window.SEDUC, $ = function(id){ return document.getElementById(id); };
+  if (RASCUNHO) { $("rasc").classList.remove("hide"); $("rasc-ok").classList.remove("hide"); }
+  var cmp = function(a, b){ return a.localeCompare(b, "pt-BR"); };
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var EMT = D.mod.indexOf("Ensino Mediado por Tecnologia");
+  var TURNO = {M: "manhã, das 8h às 12h", T: "tarde, das 13h às 16h30"};
+
+  // Campos da cascata, na ordem em que aparecem. i = posição do valor em cada linha do Anexo I.
+  var CAMPOS = [
+    {k:"cargo", i:1, rot:"Cargo", nome:function(v){ return D.cargo[v]; }, ordem:function(a, b){ return a - b; }},
+    {k:"mod", i:3, rot:"Modalidade de ensino", nome:function(v){ return D.mod[v] || "Sem modalidade específica"; }},
+    {k:"comp", i:4, rot:"Componente curricular", nome:function(v){ return D.comp[v]; }},
+    {k:"jor", i:2, rot:"Jornada", nome:function(v){ return v + " horas"; }, ordem:function(a, b){ return a - b; }},
+    {k:"mun", i:5, rot:"Município da vaga", nome:function(v){ return D.mun[v]; }},
+    {k:"com", i:6, rot:"Comunidade ou localidade", nome:function(v){ return D.com[v] || "Sem comunidade indicada"; }}
+  ];
+
+  // Uma cascata = uma opção de inscrição. turno: restringe aos cargos daquele turno de prova (2ª inscrição).
+  function Cascata(el, pre, aoMudar) {
+    var st = {}, turno = null, self = this;
+    this.turno = function(t){ if (t !== turno) { turno = t; st = {}; desenha(); } };
+    this.limpa = function(){ st = {}; desenha(); };
+    function linhas(ate) {
+      return D.linhas.filter(function(r){
+        if (st.ed == null || r[0] !== st.ed) return false;
+        if (turno && D.turno[D.cargo[r[1]]] !== turno) return false;
+        for (var n = 0; n < ate; n++) if (r[CAMPOS[n].i] !== st[CAMPOS[n].k]) return false;
+        return true;
+      });
+    }
+    function editais() {
+      var s = {};
+      D.linhas.forEach(function(r){ if (!turno || D.turno[D.cargo[r[1]]] === turno) s[r[0]] = 1; });
+      return Object.keys(s).map(Number);
+    }
+    this.valor = function() {
+      if (st.ed == null) return null;
+      for (var n = 0; n < CAMPOS.length; n++) if (st[CAMPOS[n].k] == null) return null;
+      var r = linhas(CAMPOS.length)[0];
+      if (!r) return null;
+      var emt = st.mod === EMT && D.cargo[st.cargo] === "Professor";
+      if (emt && st.grad == null) return null;
+      var cargo = D.cargo[st.cargo];
+      return {
+        edital: st.ed, cargo: cargo, jornada: st.jor || null, modalidade: D.mod[st.mod] || null, componente: D.comp[st.comp] || null,
+        graduacao: emt ? (st.grad === 0 ? "Sem correspondência (Ciclo)" : D.cad[st.grad].n) : null,
+        municipio: D.mun[st.mun], comunidade: D.com[st.com] || null, vagas: r[7], caderno: r[8],
+        conteudo: emt ? (st.grad === 0 ? D.semcorr[st.ed] : st.grad) : r[8], turno: D.turno[cargo]
+      };
+    };
+    this.texto = function(v) {
+      var a = [v.cargo + (v.jornada ? " " + v.jornada + " horas" : "")];
+      if (v.modalidade) a.push(v.modalidade);
+      if (v.componente && v.componente !== v.modalidade) a.push(v.componente);
+      if (v.graduacao) a.push("graduação: " + v.graduacao);
+      a.push(v.municipio + (v.comunidade ? " (" + v.comunidade + ")" : ""));
+      return a.join(" · ");
+    };
+    function desenha() {
+      var h = "", eds = editais();
+      h += '<div class="q" data-q="' + pre + '"><div class="lbl">Edital</div><div class="ops">';
+      if (eds.indexOf(1) >= 0) h += '<label class="op"><input type="radio" name="' + pre + 'ed" value="1"' + (st.ed === 1 ? " checked" : "") + '><span>Edital 01/2026<em>Ensino regular, especial, prisional, mediado por tecnologia e cargos de apoio</em></span></label>';
+      if (eds.indexOf(2) >= 0) h += '<label class="op"><input type="radio" name="' + pre + 'ed" value="2"' + (st.ed === 2 ? " checked" : "") + '><span>Edital 02/2026<em>Educação Escolar Indígena</em></span></label>';
+      h += '</div><div class="erro">Complete a escolha do cargo até o município.</div></div>';
+      if (st.ed != null) {
+        for (var n = 0; n < CAMPOS.length; n++) {
+          var c = CAMPOS[n], vistos = {}, ops = [];
+          linhas(n).forEach(function(r){ if (!vistos[r[c.i]]) { vistos[r[c.i]] = 1; ops.push(r[c.i]); } });
+          if (!ops.length) break;
+          if (ops.length === 1) {                       // só uma saída: escolhe sozinho; mostra se disser algo ao aluno
+            st[c.k] = ops[0];
+            var vazio = (c.k === "jor" && !ops[0]) || (c.k === "mod" && !D.mod[ops[0]]) || (c.k === "comp" && !D.comp[ops[0]]) || (c.k === "com" && !D.com[ops[0]]) || (c.k === "comp" && st.mod === EMT);
+            if (!vazio && c.k !== "cargo") h += '<div class="q"><div class="lbl">' + c.rot + '</div><div class="fixo">' + esc(c.nome(ops[0])) + '</div></div>';
+            if (c.k !== "cargo") continue;
+          }
+          ops.sort(c.ordem || function(a, b){ return cmp(c.nome(a), c.nome(b)); });
+          h += '<div class="q"><label for="' + pre + c.k + '">' + c.rot + '</label><select id="' + pre + c.k + '" data-k="' + c.k + '"><option value="">Escolha</option>';
+          ops.forEach(function(v){ h += '<option value="' + v + '"' + (st[c.k] === v ? " selected" : "") + '>' + esc(c.nome(v)) + '</option>'; });
+          h += '</select></div>';
+          if (st[c.k] == null) break;
+        }
+        var completo = CAMPOS.every(function(c){ return st[c.k] != null; });
+        if (completo && st.mod === EMT && D.cargo[st.cargo] === "Professor") {
+          h += '<div class="q"><label for="' + pre + 'grad">Componente da sua graduação</label><small>No Ensino Mediado por Tecnologia, é ele que define a parte específica da sua prova (item 6.4 do edital).</small><select id="' + pre + 'grad" data-k="grad"><option value="">Escolha</option>';
+          D.grad[st.ed].forEach(function(g){ h += '<option value="' + g[0] + '"' + (st.grad === g[0] ? " selected" : "") + '>' + esc(g[1]) + '</option>'; });
+          h += '<option value="0"' + (st.grad === 0 ? " selected" : "") + '>Minha graduação não corresponde a nenhum (cai ' + esc(D.cad[D.semcorr[st.ed]].n) + ')</option></select></div>';
+        }
+        var v = self.valor();
+        if (v) h += '<div class="lista"><b>' + esc(self.texto(v)) + '</b>Esta lista tem ' + v.vagas + (v.vagas === 1 ? " vaga" : " vagas") + ' no edital. Prova no turno da ' + TURNO[v.turno] + '.<br><u>Caderno ' + v.caderno + '</u></div>';
+      }
+      el.innerHTML = h;
+      aoMudar();
+    }
+    el.addEventListener("change", function(e){
+      var t = e.target;
+      if (t.name === pre + "ed") { st = {ed: Number(t.value)}; desenha(); return; }
+      var k = t.getAttribute("data-k");
+      if (!k) return;
+      if (k === "grad") { st.grad = t.value === "" ? null : Number(t.value); desenha(); return; }
+      var pos = CAMPOS.map(function(c){ return c.k; }).indexOf(k);
+      st[k] = t.value === "" ? null : Number(t.value);
+      for (var n = pos + 1; n < CAMPOS.length; n++) delete st[CAMPOS[n].k];   // muda um campo, limpa os de baixo
+      delete st.grad;
+      desenha();
+    });
+    desenha();
+  }
+
+  var c2, c1 = new Cascata($("c1"), "o1", function(){
+    if (!c2) return;
+    var v = c1.valor();
+    $("fs2").classList.toggle("hide", !v);
+    if (v) {
+      c2.turno(v.turno === "M" ? "T" : "M");
+      $("txt2").textContent = v.turno === "M"
+        ? "O edital permite duas inscrições só em turnos diferentes. A sua prova é de manhã, então a segunda só pode ser de Assistente Técnico ou Merendeiro, à tarde."
+        : "O edital permite duas inscrições só em turnos diferentes. A sua prova é à tarde, então a segunda só pode ser de um cargo de nível superior, de manhã.";
+    }
+  });
+  c2 = new Cascata($("c2"), "o2", function(){});
+  document.querySelectorAll('input[name="segunda"]').forEach(function(r){
+    r.addEventListener("change", function(){ $("c2").classList.toggle("hide", r.value !== "sim" || !r.checked); });
+  });
+
+  var w = $("whatsapp");
+  w.addEventListener("input", function(){
+    var d = w.value.replace(/\D/g, "").slice(0, 11), o = d;
+    if (d.length > 2) o = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) o = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    w.value = o;
+  });
+  function marca(q, ruim){ var e = document.querySelector('[data-q="' + q + '"]'); if (e) e.classList.toggle("invalida", !!ruim); return !ruim; }
+  document.addEventListener("input", function(e){ var q = e.target.closest && e.target.closest(".q"); if (q) q.classList.remove("invalida"); });
+  document.addEventListener("change", function(e){ var q = e.target.closest && e.target.closest(".q"); if (q) q.classList.remove("invalida"); });
+
+  $("f").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nome = $("nome").value.trim(), fone = w.value.replace(/\D/g, ""), email = $("email").value.trim().toLowerCase();
+    var sit = (document.querySelector('input[name="situacao"]:checked') || {}).value;
+    var seg = (document.querySelector('input[name="segunda"]:checked') || {}).value === "sim";
+    var o1 = c1.valor(), o2 = seg ? c2.valor() : null, ok = true;
+    ok = marca("nome", nome.split(/\s+/).length < 2 || nome.length < 5) && ok;
+    ok = marca("whatsapp", fone.length < 10 || fone.length > 11) && ok;
+    ok = marca("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = marca("situacao", !sit) && ok;
+    ok = marca("o1", !o1) && ok;
+    ok = marca("o2", seg && !o2) && ok;
+    ok = marca("aceite", !$("aceite").checked) && ok;
+    if (!ok) { var p = document.querySelector(".q.invalida"); if (p) p.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+    var corpo = {action: "inscrever", nome: nome, whatsapp: fone, email: email, situacao: sit, o1: o1, o2: o2, site: $("site").value, origin_url: location.origin + location.pathname};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function(k){ if (qs.get(k)) corpo[k] = qs.get(k); });
+    var btn = $("btn"); btn.disabled = true; btn.textContent = "Enviando…"; $("msg-erro").style.display = "none";
+    function pronto() {
+      $("ok-nome").textContent = nome.split(/\s+/)[0] + ", anotamos o cargo que você vai disputar.";
+      $("ok-o1").innerHTML = "<p><b>" + esc(c1.texto(o1)) + "</b></p><p>Caderno " + o1.caderno + " do Edital Verticalizado.</p>";
+      if (o2) { $("ok-cx2").classList.remove("hide"); $("ok-o2").innerHTML = "<p><b>" + esc(c2.texto(o2)) + "</b></p><p>Caderno " + o2.caderno + " do Edital Verticalizado.</p>"; }
+      $("tela-form").style.display = "none"; $("tela-ok").style.display = "block"; window.scrollTo(0, 0);
+    }
+    function falha(){ btn.disabled = false; btn.textContent = "Enviar minha resposta"; $("msg-erro").style.display = "block"; }
+    if (RASCUNHO) { setTimeout(pronto, 400); return; }
+    fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)})
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || r.status); pronto(); }); })
+      .catch(falha);
+  });
+})();
+</script>
+</body>
+</html>
